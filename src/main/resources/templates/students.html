@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-body: #f8fafc;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .brand-icon {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+
+        /* Card Container */
+        .dashboard-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #f1f5f9;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Primary Button */
+        .btn-custom-primary {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: 500;
+            border-radius: 10px;
+            padding: 8px 18px;
+            border: none;
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-custom-primary:hover {
+            background-color: var(--primary-hover);
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(79, 70, 229, 0.25);
+        }
+
+        /* Search input */
+        .search-box {
+            position: relative;
+        }
+        .search-box input {
+            padding-left: 38px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+        }
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        /* Table Design */
+        .table-container {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #f1f5f9;
+        }
+        .table {
+            margin-bottom: 0;
+            vertical-align: middle;
+        }
+        .table thead th {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 14px 18px;
+        }
+        .table tbody tr {
+            transition: background-color 0.15s ease;
+        }
+        .table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+        .table tbody td {
+            padding: 14px 18px;
+            color: #334155;
+            font-size: 0.925rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        /* Avatar Icon */
+        .avatar-initial {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #e0e7ff;
+            color: var(--primary-color);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 0.85rem;
+        }
+
+        /* Action Buttons */
+        .btn-action {
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-custom mb-4 py-3">
+        <div class="container">
+            <div class="d-flex align-items-center gap-3">
+                <div class="brand-icon">
+                    <i class="bi bi-mortarboard-fill fs-5"></i>
+                </div>
+                <div>
+                    <h6 class="mb-0 fw-bold">Student Portal</h6>
+                    <small class="text-muted">Database Management</small>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">
+                    <i class="bi bi-circle-fill text-success me-1" style="font-size: 8px;"></i> MySQL Connected
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-2">
+        <div class="dashboard-card p-4">
+            
+            <!-- Toolbar: Header & Search & Add Button -->
+            <div class="row align-items-center gy-3 mb-4">
+                <div class="col-md-4">
+                    <h4 class="fw-bold mb-1">Students Directory</h4>
+                    <p class="text-muted small mb-0">Total students loaded from database</p>
+                </div>
+                <div class="col-md-5">
+                    <div class="search-box">
+                        <i class="bi bi-search"></i>
+                        <input type="text" id="searchInput" class="form-control" placeholder="Search by name or email...">
+                    </div>
+                </div>
+                <div class="col-md-3 text-md-end">
+                    <!-- Navigates to student creation form -->
+                    <a th:href="@{/students/new}" class="btn btn-custom-primary w-100 w-md-auto">
+                        <i class="bi bi-person-plus-fill me-1"></i> Add Student
+                    </a>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container shadow-sm">
+                <table class="table" id="studentsTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">Student</th>
+                            <th scope="col">Last Name</th>
+                            <th scope="col">Email Address</th>
+                            <th scope="col" class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Loop over Thymeleaf list -->
+                        <tr th:each="student : ${students}">
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-initial" th:text="${#strings.substring(student.firstName, 0, 1)}">S</div>
+                                    <span class="fw-semibold text-dark" th:text="${student.firstName}">First</span>
+                                </div>
+                            </td>
+                            <td class="fw-medium" th:text="${student.lastName}">Last</td>
+                            <td>
+                                <a th:href="'mailto:' + ${student.email}" class="text-decoration-none text-muted">
+                                    <i class="bi bi-envelope me-1 text-primary opacity-75"></i>
+                                    <span th:text="${student.email}">email@example.com</span>
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <div class="d-inline-flex gap-2">
+                                    <!-- Edit Button -->
+                                    <a th:href="@{/students/edit/{id}(id=${student.id})}" 
+                                       class="btn btn-outline-primary btn-action" 
+                                       title="Edit Record">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <!-- Delete Button -->
+                                    <a th:href="@{/students/{id}(id=${student.id})}" 
+                                       class="btn btn-outline-danger btn-action" 
+                                       title="Delete Record">
+                                        <i class="bi bi-trash3"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Empty State (No records found) -->
+                        <tr th:if="${#lists.isEmpty(students)}">
+                            <td colspan="4" class="text-center py-5 text-muted">
+                                <i class="bi bi-folder-x fs-1 d-block mb-2 text-secondary"></i>
+                                <span>कोणताही विद्यार्थी डेटा उपलब्ध नाही. नवीन विद्यार्थी ॲड करा.</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Client-Side Quick Search Script -->
+    <script>
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            let filter = this.value.toLowerCase();
+            let rows = document.querySelectorAll('#studentsTable tbody tr');
+            
+            rows.forEach(row => {
+                let text = row.innerText.toLowerCase();
+                row.style.display = text.includes(filter) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>
+
